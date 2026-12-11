@@ -1,128 +1,57 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Random Quote Generator</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #0f172a, #1e293b);
-            color: #f8fafc;
-            display: grid;
-            place-items: center;
-            padding: 20px;
-        }
-
-        .quote-box {
-            width: min(92vw, 680px);
-            background: rgba(15, 23, 42, 0.9);
-            border: 1px solid #334155;
-            border-radius: 14px;
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
-            padding: 24px;
-            text-align: center;
-        }
-
-        h1 {
-            margin: 0 0 12px;
-            font-size: 2rem;
-        }
-
-        #quote {
-            margin: 0;
-            font-size: 1.2rem;
-            line-height: 1.6;
-        }
-
-        #author {
-            margin: 14px 0 0;
-            color: #cbd5e1;
-            font-style: italic;
-        }
-
-        button {
-            margin-top: 20px;
-            padding: 11px 18px;
-            border: none;
-            border-radius: 8px;
-            background: #f59e0b;
-            color: #111827;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.15s ease, background-color 0.15s ease;
-        }
-
-        button:hover {
-            background-color: #fbbf24;
-            transform: translateY(-1px);
-        }
-    </style>
+    <title>Registration Form</title>
 </head>
 <body>
-    <div class="quote-box" aria-live="polite">
-        <h1>Random Quote Generator</h1>
-        <p id="quote">Click the button to generate a quote!</p>
-        <p id="author"></p>
-        <button id="new-quote-btn" type="button">New Quote</button>
-    </div>
 
-    <script>
-        const quotes = [
-            {
-                text: "The only limit to our realization of tomorrow is our doubts of today.",
-                author: "Franklin D. Roosevelt"
-            },
-            {
-                text: "Do what you can, with what you have, where you are.",
-                author: "Theodore Roosevelt"
-            },
-            {
-                text: "The best way to predict the future is to create it.",
-                author: "Peter Drucker"
-            },
-            {
-                text: "Success is not final, failure is not fatal: it is the courage to continue that counts.",
-                author: "Winston Churchill"
-            },
-            {
-                text: "Act as if what you do makes a difference. It does.",
-                author: "William James"
-            }
-        ];
+    <h2>Registration Form</h2>
 
-        const quoteElement = document.getElementById("quote");
-        const authorElement = document.getElementById("author");
-        const button = document.getElementById("new-quote-btn");
+    <form>
+        <label>Full Name:</label><br>
+        <input type="text" name="fullname" placeholder="Enter your name" required>
+        <br><br>
 
-        let previousIndex = -1;
+        <label>Email:</label><br>
+        <input type="email" name="email" placeholder="Enter your email" required>
+        <br><br>
 
-        function generateQuote() {
-            let randomIndex;
+        <label>Phone Number:</label><br>
+        <input type="tel" name="phone" placeholder="Enter phone number">
+        <br><br>
 
-            if (quotes.length === 1) {
-                randomIndex = 0;
-            } else {
-                do {
-                    randomIndex = Math.floor(Math.random() * quotes.length);
-                } while (randomIndex === previousIndex);
-            }
+        <label>Password:</label><br>
+        <input type="password" name="password" placeholder="Enter password" required>
+        <br><br>
 
-            previousIndex = randomIndex;
-            const selected = quotes[randomIndex];
-            quoteElement.textContent = `"${selected.text}"`;
-            authorElement.textContent = `- ${selected.author}`;
-        }
+        <label>Gender:</label><br>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <br><br>
 
-        button.addEventListener("click", generateQuote);
-        generateQuote();
-    </script>
+        <label>Date of Birth:</label><br>
+        <input type="date" name="dob">
+        <br><br>
+
+        <label>City:</label><br>
+        <select name="city">
+            <option>Select City</option>
+            <option>Ahmedabad</option>
+            <option>Surat</option>
+            <option>Vadodara</option>
+            <option>Rajkot</option>
+        </select>
+        <br><br>
+
+        <input type="checkbox" name="terms" required>
+        I agree to the terms and conditions.
+        <br><br>
+
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+
+    </form>
+
 </body>
 </html>
